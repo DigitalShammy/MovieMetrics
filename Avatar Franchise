@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar Franchise: Global Earnings Ledger</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #020617; }
+        .chart-container { position: relative; width: 100%; height: 260px; }
+        .stat-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 1.5rem; }
+        .actor-card { background: rgba(30, 41, 59, 0.5); border-radius: 8px; padding: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .data-table td { padding: 10px 8px; border-bottom: 1px solid #1e293b; font-size: 13px; }
+        .verdict-tag { background: #0891b2; color: white; padding: 2px 10px; border-radius: 6px; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+        
+        /* Slider Styling */
+        input[type=range] { -webkit-appearance: none; background: #1e293b; height: 10px; border-radius: 10px; width: 100%; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%;
+            background: #22d3ee; cursor: pointer; border: 3px solid #020617;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen">
+
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        
+        <!-- Header Section -->
+        <header class="flex flex-col md:flex-row justify-between items-center bg-slate-900/50 p-6 rounded-2xl border border-slate-800 shadow-2xl gap-4">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl font-black text-cyan-400 tracking-tighter uppercase italic">Avatar Franchise</h1>
+                <p class="text-slate-400 text-sm font-bold tracking-[0.2em]">GLOBAL BOX OFFICE ESTIMATE LEDGER</p>
+            </div>
+            <div class="bg-slate-950/50 px-6 py-3 rounded-xl border border-slate-700">
+                <p class="text-[10px] text-slate-500 uppercase font-black text-center mb-1">Total Franchise Value</p>
+                <p class="text-2xl font-black text-white text-center">$7.74+ BILLION</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Column 1: Converter & Cast (Left) -->
+            <div class="lg:col-span-3 space-y-6">
+                <section class="stat-card border-t-4 border-cyan-500">
+                    <h2 class="text-xs font-black mb-4 text-cyan-400 uppercase tracking-widest">💰 Market Converter</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] text-slate-500 uppercase font-black">USD Amount</label>
+                            <div class="flex gap-2 mt-1">
+                                <input type="number" id="usd-input" value="2.92" step="0.01" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white outline-none focus:border-cyan-500 text-sm">
+                                <select id="unit-input" class="bg-slate-800 border border-slate-700 rounded-lg px-1 text-[10px] outline-none font-bold">
+                                    <option value="1000000000">Billion</option>
+                                    <option value="1000000">Million</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                            <p class="text-[9px] text-slate-500 uppercase font-black">India Valuation</p>
+                            <div id="inr-output" class="text-xl font-black text-green-400">₹ 24,236 Cr</div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                            <p class="text-[9px] text-slate-500 uppercase font-black">China Market (CNY)</p>
+                            <div id="cny-output" class="text-xl font-black text-red-400">¥ 20.8 B</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stat-card">
+                    <h2 class="text-xs font-black mb-4 text-slate-400 uppercase tracking-widest">Lead Salaries</h2>
+                    <div class="space-y-2">
+                        <div class="actor-card flex justify-between items-center">
+                            <span class="text-xs font-bold">Worthington</span>
+                            <span class="text-cyan-400 font-black text-sm">$10M+</span>
+                        </div>
+                        <div class="actor-card flex justify-between items-center">
+                            <span class="text-xs font-bold">Saldaña</span>
+                            <span class="text-cyan-400 font-black text-sm">$8M+</span>
+                        </div>
+                        <div class="actor-card flex justify-between items-center">
+                            <span class="text-xs font-bold">Winslet</span>
+                            <span class="text-cyan-400 font-black text-sm">$6M+</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Column 2: Main Interactive Content (Middle) -->
+            <div class="lg:col-span-6 space-y-6">
+                <section class="stat-card bg-gradient-to-b from-slate-900 to-slate-950 border-slate-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xs font-black uppercase text-slate-500 tracking-tighter">Franchise Growth Chart</h3>
+                            <p class="text-[10px] text-cyan-500 font-bold uppercase">Estimated Cumulative Earnings</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="display-movie-name" class="text-sm font-black text-white uppercase italic">Avatar (2009)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800">
+                        <div class="flex flex-col items-center">
+                            <div class="w-full px-2">
+                                <input type="range" id="movie-slider" min="0" max="2" step="1" value="0">
+                                <div class="flex justify-between text-[10px] text-slate-500 mt-3 uppercase font-black px-1">
+                                    <span class="text-cyan-400">Avatar 1</span>
+                                    <span>Avatar 2</span>
+                                    <span>Avatar 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stat-card">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-[10px] font-black text-slate-500 uppercase mb-3 tracking-widest">Trade Record Summary</h4>
+                            <p id="movie-summary" class="text-xs leading-relaxed text-slate-300">
+                                The original phenomenon that redefined 3D cinema. Held the #1 spot globally for over a decade.
+                            </p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-center items-center">
+                            <p class="text-[9px] font-black text-cyan-500 uppercase mb-1">Global Box Office Record</p>
+                            <p id="display-amount" class="text-4xl font-black text-white">$2.92B</p>
+                            <p class="text-[10px] text-slate-500 font-bold mt-1 italic uppercase">Estimated Final Total</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Column 3: Ledger Details (Right) -->
+            <div class="lg:col-span-3 space-y-6">
+                <section class="stat-card border-b-4 border-yellow-500 h-full">
+                    <h2 class="text-xs font-black text-white uppercase italic mb-4 border-b border-slate-800 pb-2">Production Ledger</h2>
+                    <table class="w-full data-table">
+                        <tr>
+                            <td class="text-slate-500 font-bold uppercase text-[9px]">Budget</td>
+                            <td id="ledger-budget" class="font-bold text-yellow-500 text-right">$237M</td>
+                        </tr>
+                        <tr>
+                            <td class="text-slate-500 font-bold uppercase text-[9px]">Marketing</td>
+                            <td id="ledger-marketing" class="font-bold text-orange-400 text-right">$150M</td>
+                        </tr>
+                        <tr>
+                            <td class="text-slate-500 font-bold uppercase text-[9px]">India Net</td>
+                            <td id="ledger-india" class="font-bold text-green-400 text-right">₹ 145 Cr</td>
+                        </tr>
+                        <tr>
+                            <td class="text-slate-500 font-bold uppercase text-[9px]">Release</td>
+                            <td id="ledger-release" class="font-bold text-slate-300 text-right">2009</td>
+                        </tr>
+                        <tr>
+                            <td class="text-slate-500 font-bold uppercase text-[9px]">Status</td>
+                            <td id="ledger-status" class="text-right"><span class="verdict-tag">All-Time #1</span></td>
+                        </tr>
+                    </table>
+                    
+                    <div class="mt-6 p-4 bg-cyan-950/20 rounded-xl border border-cyan-500/20">
+                        <h4 class="text-[10px] font-black text-cyan-400 uppercase mb-2">Director Note</h4>
+                        <p id="director-note" class="text-[11px] text-slate-400 italic leading-tight">
+                            "A decade of development was required to perfect the performance capture tech used in this film."
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer class="text-center py-4 text-[9px] text-slate-600 font-bold uppercase tracking-[0.3em]">
+            Trade Data Intelligence • Disney / 20th Century Studios • Updated Dec 2025
+        </footer>
+    </div>
+
+    <script>
+        const rates = { INR: 83.0, CNY: 7.15 };
+        const movieSlider = document.getElementById('movie-slider');
+        const displayAmount = document.getElementById('display-amount');
+        const displayMovieName = document.getElementById('display-movie-name');
+        const movieSummary = document.getElementById('movie-summary');
+        
+        // Ledger Elements
+        const lBudget = document.getElementById('ledger-budget');
+        const lMarketing = document.getElementById('ledger-marketing');
+        const lIndia = document.getElementById('ledger-india');
+        const lRelease = document.getElementById('ledger-release');
+        const lStatus = document.getElementById('ledger-status');
+        const dNote = document.getElementById('director-note');
+
+        // Converter Elements
+        const usdInput = document.getElementById('usd-input');
+        const unitInput = document.getElementById('unit-input');
+        const inrOutput = document.getElementById('inr-output');
+        const cnyOutput = document.getElementById('cny-output');
+
+        const movieData = [
+            {
+                name: "Avatar (2009)",
+                amount: 2.92,
+                summary: "The original phenomenon that redefined 3D cinema. Held the #1 spot globally for over a decade and remains the all-time leader.",
+                budget: "$237M",
+                marketing: "$150M",
+                india: "₹ 145 Cr",
+                release: "Dec 2009",
+                status: "All-Time #1",
+                note: "James Cameron waited years for the technology to catch up to his script."
+            },
+            {
+                name: "The Way of Water (2022)",
+                amount: 2.32,
+                summary: "Focused on the ocean tribes of Pandora. It proved the brand was still alive, becoming the 3rd highest-grossing film of all time.",
+                budget: "$350M+",
+                marketing: "$175M",
+                india: "₹ 478 Cr",
+                release: "Dec 2022",
+                status: "All-Time #3",
+                note: "The film required revolutionary underwater performance capture technology."
+            },
+            {
+                name: "Fire & Ash (2025)",
+                amount: 2.50,
+                summary: "Targeting a massive global footprint by introducing the aggressive Ash People. Predicted to rival the first part's success.",
+                budget: "$400M (Est)",
+                marketing: "$200M (Est)",
+                india: "₹ 650 Cr (Target)",
+                release: "Dec 2025",
+                status: "Projected #1",
+                note: "The 'Ash People' will show a darker, more volatile side of Na'vi culture."
+            }
+        ];
+
+        function updateConverter(val) {
+            const usd = parseFloat(usdInput.value) || 0;
+            const unit = parseFloat(unitInput.value);
+            const total = usd * unit;
+            
+            inrOutput.innerText = `₹ ${Math.round((total * rates.INR) / 10000000).toLocaleString()} Cr`;
+            cnyOutput.innerText = `¥ ${(usd * rates.CNY).toFixed(1)} ${unit === 1000000000 ? 'B' : 'M'}`;
+        }
+
+        usdInput.addEventListener('input', updateConverter);
+        unitInput.addEventListener('change', updateConverter);
+
+        // Chart Init
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Part 1', 'Part 2', 'Part 3'],
+                datasets: [{
+                    data: [2.92, 2.32, 2.50],
+                    backgroundColor: ['#0891b2', '#0891b2', '#22d3ee'],
+                    borderRadius: 8,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#1e293b' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { weight: 'bold' } } }
+                }
+            }
+        });
+
+        movieSlider.addEventListener('input', (e) => {
+            const index = e.target.value;
+            const data = movieData[index];
+            
+            // Update UI
+            displayAmount.innerText = `$${data.amount}B`;
+            displayMovieName.innerText = data.name;
+            movieSummary.innerText = data.summary;
+            
+            // Update Ledger
+            lBudget.innerText = data.budget;
+            lMarketing.innerText = data.marketing;
+            lIndia.innerText = data.india;
+            lRelease.innerText = data.release;
+            lStatus.innerHTML = `<span class="verdict-tag">${data.status}</span>`;
+            dNote.innerText = `"${data.note}"`;
+
+            // Update Converter Input to match selected movie
+            usdInput.value = data.amount;
+            updateConverter();
+
+            // Highlight bar in chart
+            chart.data.datasets[0].backgroundColor = movieData.map((_, i) => i == index ? '#22d3ee' : '#0891b2');
+            chart.update();
+        });
+
+        // Initialize with first movie
+        updateConverter();
+    </script>
+</body>
+</html>
